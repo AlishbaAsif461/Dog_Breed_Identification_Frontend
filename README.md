@@ -31,7 +31,50 @@ An AI-powered web application that identifies dog breeds from images using deep 
 - **Deep Learning:** PyTorch, ResNet50 (Transfer Learning)
 - **Backend:** Flask, Flask-CORS
 - **Frontend:** React.js, CSS3
-- **Dataset:** Kaggle Dog Breed Identification (10,222 images)
+- **Dataset:** [Kaggle Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification) (10,222 images)
+
+---
+
+## 📚 Dataset
+
+This project uses the **Kaggle Dog Breed Identification** dataset:
+
+📥 **[Download Dataset from Kaggle](https://www.kaggle.com/c/dog-breed-identification/data)**
+
+- **Total Images:** 10,222
+- **Training Images:** 8,177 (80%)
+- **Validation Images:** 2,045 (20%)
+- **Number of Breeds:** 120
+
+---
+
+## 🧠 Model Training
+
+The training notebook is included in this repository:
+
+📓 **`Dog_Breed_Classification_Training.ipynb`**
+
+### Training Highlights:
+
+- **Architecture:** ResNet50 (pretrained on ImageNet)
+- **Transfer Learning:** Two-phase training
+  - Phase 1: Freeze base layers, train classifier head (5 epochs)
+  - Phase 2: Unfreeze and fine-tune all layers (10 epochs)
+- **Data Augmentation:** 
+  - Random rotation (±15°)
+  - Horizontal flip
+  - Color jitter
+  - Random affine transformations
+- **Optimizer:** Adam with learning rate scheduling
+- **Loss Function:** Cross-Entropy Loss
+
+### To Train Your Own Model:
+
+1. Download the dataset from Kaggle
+2. Open `Dog_Breed_Classification_Training.ipynb` in Jupyter/Colab
+3. Update the dataset path in the notebook
+4. Run all cells to train the model
+5. The trained model will be saved as `dog_breed_model_deployment.pth`
 
 ---
 
@@ -115,21 +158,23 @@ The frontend will start at `http://localhost:3000`
 
 ```
 Dog_Breed_Identification/
+├── Dog_Breed_Classification_Training.ipynb  # Model training notebook
+├── README.md
+├── .gitignore
+│
 ├── backend/
 │   ├── app.py                          # Flask API server
 │   ├── requirements.txt                # Python dependencies
 │   └── dog_breed_model_deployment.pth  # Trained model (download separately)
 │
-├── dogbreed/
-│   ├── public/
-│   │   └── index.html
-│   ├── src/
-│   │   ├── App.js                      # Main React component
-│   │   ├── App.css                     # Styles
-│   │   └── index.js                    # Entry point
-│   └── package.json
-│
-└── README.md
+└── dogbreed/
+    ├── public/
+    │   └── index.html
+    ├── src/
+    │   ├── App.js                      # Main React component
+    │   ├── App.css                     # Styles
+    │   └── index.js                    # Entry point
+    └── package.json
 ```
 
 ---
